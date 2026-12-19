@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <title>آزمایشگاه تعاملی قضیه هرون | هارون</title>
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('harunTheme')==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="theorem">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">هـ</span>
+      <span><b>هارون</b><small>آزمایشگاه قضیه‌ها</small></span>
+    </a>
+    <nav class="top-links">
+      <a href="practice.html">تمرین هوشمند</a>
+      <a class="active" href="theorems.html">آزمایشگاه قضیه‌ها</a>
+      <a href="progress.html">پیشرفت من</a>
+    </nav>
+    <button class="mobile-menu" id="mobileMenu" aria-label="باز کردن منو">☰</button>
+  </header>
+
+  <main class="theorem-detail">
+    <a class="back-link" href="theorems.html">← بازگشت به آزمایشگاه</a>
+
+    <div class="detail-hero">
+      <div>
+        <div class="eyebrow">INTERACTIVE GEOMETRY LAB · PhET STYLE</div>
+        <h1>آزمایشگاه تعاملی قضیه هرون</h1>
+        <p>رأس‌های مثلث را روی صفحه شطرنجی با ماوس یا انگشت بکش یا اسلایدرها را حرکت بده تا تغییر مساحت، نصف محیط و مراحل محاسبه را لحظه‌ای ببینی.</p>
+      </div>
+      <div class="detail-glyph">H</div>
+    </div>
+
+    <section class="phet-lab-card">
+      <div class="phet-toolbar">
+        <div class="phet-toggles">
+          <label class="phet-chip"><input type="checkbox" id="toggleGrid" checked><span>شبکه شطرنجی</span></label>
+          <label class="phet-chip"><input type="checkbox" id="toggleAngles" checked><span>زاویه‌ها</span></label>
+          <label class="phet-chip"><input type="checkbox" id="toggleHeight" checked><span>خط ارتفاع</span></label>
+          <label class="phet-chip"><input type="checkbox" id="toggleFill" checked><span>رنگ مساحت</span></label>
+        </div>
+        <div class="preset-row phet-presets">
+          <span>حالت‌های آماده:</span>
+          <button type="button" data-phet="3,4,5">قائم‌الزاویه ۳، ۴، ۵</button>
+          <button type="button" data-phet="13,14,15">مثال ۱۳، ۱۴، ۱۵</button>
+          <button type="button" data-phet="6,6,6">متساوی‌الاضلاع ۶، ۶، ۶</button>
+          <button type="button" data-phet="5,6,7">مختلف‌الاضلاع ۵، ۶، ۷</button>
+          <button type="button" data-phet="2,3,9">حالت ناممکن</button>
+        </div>
+      </div>
+
+      <div class="phet-grid">
+        <div class="phet-stage-wrap">
+          <div class="phet-stage-badge" id="phetTriangleType">مثلث حاده‌زاویه</div>
+          <svg id="phetCanvas" viewBox="0 0 600 400" class="phet-svg" role="img" aria-label="بوم تعاملی آزمایشگاه قضیه هرون"></svg>
+          <p class="phet-hint">💡 می‌توانی رأس‌های <b>A</b>، <b>B</b> و <b>C</b> را مستقیماً بگیری و روی صفحه جابه‌جا کنی.</p>
+        </div>
+
+        <aside class="phet-controls">
+          <div class="phet-slider-group">
+            <div class="phet-slider-head">
+              <label for="sliderA">ضلع <b class="side-a">a</b> (BC)</label>
+              <span class="phet-val" id="valA">13.0</span>
+            </div>
+            <input type="range" id="sliderA" min="1" max="20" step="0.5" value="13">
+          </div>
+
+          <div class="phet-slider-group">
+            <div class="phet-slider-head">
+              <label for="sliderB">ضلع <b class="side-b">b</b> (AC)</label>
+              <span class="phet-val" id="valB">14.0</span>
+            </div>
+            <input type="range" id="sliderB" min="1" max="20" step="0.5" value="14">
+          </div>
+
+          <div class="phet-slider-group">
+            <div class="phet-slider-head">
+              <label for="sliderC">ضلع <b class="side-c">c</b> (AB)</label>
+              <span class="phet-val" id="valC">15.0</span>
+            </div>
+            <input type="range" id="sliderC" min="1" max="20" step="0.5" value="15">
+          </div>
+
+          <div class="phet-readout">
+            <div class="phet-metric">
+              <small>محیط (P)</small>
+              <strong id="outPerimeter">42</strong>
+            </div>
+            <div class="phet-metric">
+              <small>نصف محیط (s)</small>
+              <strong id="outSemi">21</strong>
+            </div>
+            <div class="phet-metric highlight">
+              <small>مساحت (A)</small>
+              <strong id="outArea">84</strong>
+            </div>
+          </div>
+
+          <div class="phet-check-box" id="inequalityBox">
+            <div class="check-row" id="chk1">a + b &gt; c</div>
+            <div class="check-row" id="chk2">a + c &gt; b</div>
+            <div class="check-row" id="chk3">b + c &gt; a</div>
+          </div>
+
+          <div class="phet-steps" id="phetSteps"></div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="detail-columns" style="margin-top:22px;">
+      <section class="theory-panel">
+        <span class="theorem-tag">فرمول اصلی</span>
+        <div class="large-formula">A = √(s(s−a)(s−b)(s−c))</div>
+        <p>در این رابطه، <b>a، b و c</b> طول ضلع‌های مثلث و <b>s</b> نصف محیط مثلث است.</p>
+        <div class="formula-box">s = (a + b + c) ÷ 2</div>
+        <div class="warning-note">اگر یکی از نامساوی‌های مثلثی برقرار نباشد، دو ضلع به هم نمی‌رسند و مثلثی تشکیل نمی‌شود.</div>
+      </section>
+      <section class="calculator-panel">
+        <div class="panel-title"><span class="step-badge">LAB</span><div><h2>راهنمای آزمایش</h2><p>پیشنهاد برای یادگیری عمیق‌تر</p></div></div>
+        <ol class="solution-steps">
+          <li>دکمه‌ی <b>حالت ناممکن</b> را بزن و ببین چرا ضلع‌ها بسته نمی‌شوند.</li>
+          <li>با کشیدن رأس <b>C</b> به سمت راست و چپ، ببین با ثابت بودن قاعده، ارتفاع و مساحت چطور تغییر می‌کنند.</li>
+          <li>مثلث <b>۳، ۴، ۵</b> را انتخاب کن و ببین مساحت هرون دقیقاً با فرمول (قاعده × ارتفاع ÷ ۲) یکی است.</li>
+        </ol>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span>هارون | آکادمی ریاضی هشتم</span>
+      <a href="theorems.html">همه قضیه‌ها</a>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/theorems.js"></script>
+</body>
+</html>

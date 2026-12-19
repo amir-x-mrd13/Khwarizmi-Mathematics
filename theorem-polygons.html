@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <title>آزمایشگاه تعاملی زاویه‌های چندضلعی | هارون</title>
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('harunTheme')==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="theorem">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">هـ</span>
+      <span><b>هارون</b><small>آزمایشگاه قضیه‌ها</small></span>
+    </a>
+    <nav class="top-links">
+      <a href="practice.html">تمرین هوشمند</a>
+      <a class="active" href="theorems.html">آزمایشگاه قضیه‌ها</a>
+      <a href="progress.html">پیشرفت من</a>
+    </nav>
+    <button class="mobile-menu" id="mobileMenu" aria-label="باز کردن منو">☰</button>
+  </header>
+
+  <main class="theorem-detail">
+    <a class="back-link" href="theorems.html">← بازگشت به آزمایشگاه</a>
+
+    <div class="detail-hero">
+      <div>
+        <div class="eyebrow">INTERACTIVE GEOMETRY LAB · PhET STYLE</div>
+        <h1>آزمایشگاه تعاملی زاویه‌های چندضلعی</h1>
+        <p>تعداد ضلع‌ها (n) را تغییر بده تا مثلث‌بندی از یک رأس، مجموع زاویه‌های داخلی، هر زاویه داخلی و زاویه خارجی را به‌صورت زنده ببینی.</p>
+      </div>
+      <div class="detail-glyph">n</div>
+    </div>
+
+    <section class="phet-lab-card">
+      <div class="phet-toolbar">
+        <div class="phet-toggles">
+          <label class="phet-chip"><input type="checkbox" id="polyDiagonals" checked><span>قطرهای مثلث‌ساز</span></label>
+          <label class="phet-chip"><input type="checkbox" id="polyAngles" checked><span>زاویه‌های داخلی</span></label>
+          <label class="phet-chip"><input type="checkbox" id="polyExterior"><span>زاویه خارجی</span></label>
+        </div>
+        <div class="preset-row phet-presets">
+          <span>چندضلعی‌های آماده:</span>
+          <button type="button" data-poly-preset="3">مثلث (۳)</button>
+          <button type="button" data-poly-preset="4">مربع (۴)</button>
+          <button type="button" data-poly-preset="5">مخمس (۵)</button>
+          <button type="button" data-poly-preset="6">مسدس (۶)</button>
+          <button type="button" data-poly-preset="8">هشت‌ضلعی (۸)</button>
+        </div>
+      </div>
+
+      <div class="phet-grid">
+        <div class="phet-stage-wrap">
+          <div class="phet-stage-badge" id="polyNameBadge">چندضلعی منتظم · n = 6</div>
+          <svg id="polyCanvas" viewBox="0 0 600 410" class="phet-svg" role="img" aria-label="بوم تعاملی زاویه‌های چندضلعی"></svg>
+          <p class="phet-hint">💡 هر چندضلعی n ضلعی به (n − 2) مثلث تقسیم می‌شود؛ پس مجموع زاویه‌های داخلی آن (n − 2) × ۱۸۰° است.</p>
+        </div>
+
+        <aside class="phet-controls">
+          <div class="phet-slider-group">
+            <div class="phet-slider-head">
+              <label for="polySliderN">تعداد ضلع‌ها (n)</label>
+              <span class="phet-val" id="polyValN">6</span>
+            </div>
+            <input type="range" id="polySliderN" min="3" max="14" step="1" value="6">
+          </div>
+
+          <div class="phet-readout">
+            <div class="phet-metric">
+              <small>تعداد مثلث</small>
+              <strong id="polyTriCount">4</strong>
+            </div>
+            <div class="phet-metric">
+              <small>مجموع داخلی</small>
+              <strong id="polySumInt">720°</strong>
+            </div>
+            <div class="phet-metric highlight">
+              <small>هر زاویه داخلی</small>
+              <strong id="polyEachInt">120°</strong>
+            </div>
+          </div>
+
+          <div class="phet-check-box">
+            <div class="check-row ok" id="polyExtInfo">زاویه خارجی منتظم: 60° · مجموع خارجی‌ها: 360°</div>
+          </div>
+
+          <div class="phet-steps" id="polySteps"></div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="detail-columns" style="margin-top:22px;">
+      <section class="theory-panel">
+        <span class="theorem-tag">فرمول‌های کلیدی</span>
+        <div class="large-formula">S = (n − 2) × 180°</div>
+        <div class="formula-box">هر زاویه داخلی منتظم = [(n − 2) × 180°] ÷ n</div>
+        <div class="warning-note">مجموع زاویه‌های خارجی هر چندضلعی محدب همواره ۳۶۰ درجه است.</div>
+      </section>
+      <section class="calculator-panel">
+        <div class="panel-title"><span class="step-badge">LAB</span><div><h2>نکته آزمایشگاهی</h2><p>ارتباط با مثلث</p></div></div>
+        <ol class="solution-steps">
+          <li>تیک <b>قطرهای مثلث‌ساز</b> را ببین و تعداد مثلث‌ها را با n مقایسه کن.</li>
+          <li>تیک <b>زاویه خارجی</b> را بزن تا امتداد یک ضلع و زاویه بیرونی آن را ببینی.</li>
+        </ol>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span>هارون | آکادمی ریاضی هشتم</span>
+      <a href="theorems.html">همه قضیه‌ها</a>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/theorems.js"></script>
+</body>
+</html>

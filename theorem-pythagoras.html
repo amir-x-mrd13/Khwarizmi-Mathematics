@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <title>آزمایشگاه تعاملی قضیه فیثاغورس | هارون</title>
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('harunTheme')==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="theorem">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">هـ</span>
+      <span><b>هارون</b><small>آزمایشگاه قضیه‌ها</small></span>
+    </a>
+    <nav class="top-links">
+      <a href="practice.html">تمرین هوشمند</a>
+      <a class="active" href="theorems.html">آزمایشگاه قضیه‌ها</a>
+      <a href="progress.html">پیشرفت من</a>
+    </nav>
+    <button class="mobile-menu" id="mobileMenu" aria-label="باز کردن منو">☰</button>
+  </header>
+
+  <main class="theorem-detail">
+    <a class="back-link" href="theorems.html">← بازگشت به آزمایشگاه</a>
+
+    <div class="detail-hero">
+      <div>
+        <div class="eyebrow">INTERACTIVE GEOMETRY LAB · PhET STYLE</div>
+        <h1>آزمایشگاه تعاملی قضیه فیثاغورس</h1>
+        <p>ضلع‌های قائم‌الزاویه را با اسلایدرها تغییر بده یا رأس‌ها را بکش تا مساحت مربع‌های ساخته شده روی ضلع‌ها و برابری a² + b² = c² را به‌صورت عملی ببینی.</p>
+      </div>
+      <div class="detail-glyph">a²</div>
+    </div>
+
+    <section class="phet-lab-card">
+      <div class="phet-toolbar">
+        <div class="phet-toggles">
+          <label class="phet-chip"><input type="checkbox" id="pythGrid" checked><span>شبکه شطرنجی</span></label>
+          <label class="phet-chip"><input type="checkbox" id="pythSquares" checked><span>مربع‌های روی ضلع‌ها</span></label>
+          <label class="phet-chip"><input type="checkbox" id="pythUnits" checked><span>تقسیم واحدها</span></label>
+        </div>
+        <div class="preset-row phet-presets">
+          <span>حالت‌های آماده:</span>
+          <button type="button" data-pyth-preset="3,4">۳، ۴، ۵</button>
+          <button type="button" data-pyth-preset="5,12">۵، ۱۲، ۱۳</button>
+          <button type="button" data-pyth-preset="6,8">۶، ۸، ۱۰</button>
+          <button type="button" data-pyth-preset="8,15">۸، ۱۵، ۱۷</button>
+        </div>
+      </div>
+
+      <div class="phet-grid">
+        <div class="phet-stage-wrap">
+          <div class="phet-stage-badge" id="pythBadge">a² + b² = c² برقرار است</div>
+          <svg id="pythCanvas" viewBox="0 0 600 430" class="phet-svg" role="img" aria-label="بوم تعاملی آزمایشگاه قضیه فیثاغورس"></svg>
+          <p class="phet-hint">💡 مساحت مربع آبی (a²) به‌علاوه مساحت مربع بنفش (b²) همیشه برابر مساحت مربع کهربایی (c²) است.</p>
+        </div>
+
+        <aside class="phet-controls">
+          <div class="phet-slider-group">
+            <div class="phet-slider-head">
+              <label for="pythSliderA">ضلع قائم اول <b class="side-a">a</b></label>
+              <span class="phet-val" id="pythValA">3</span>
+            </div>
+            <input type="range" id="pythSliderA" min="1" max="12" step="1" value="3">
+          </div>
+
+          <div class="phet-slider-group">
+            <div class="phet-slider-head">
+              <label for="pythSliderB">ضلع قائم دوم <b class="side-b">b</b></label>
+              <span class="phet-val" id="pythValB">4</span>
+            </div>
+            <input type="range" id="pythSliderB" min="1" max="12" step="1" value="4">
+          </div>
+
+          <div class="phet-readout">
+            <div class="phet-metric">
+              <small>مربع a²</small>
+              <strong id="pythSqA">9</strong>
+            </div>
+            <div class="phet-metric">
+              <small>مربع b²</small>
+              <strong id="pythSqB">16</strong>
+            </div>
+            <div class="phet-metric highlight">
+              <small>وتر c = √(a²+b²)</small>
+              <strong id="pythHyp">5</strong>
+            </div>
+          </div>
+
+          <div class="phet-check-box">
+            <div class="check-row ok" id="pythEqCheck">9 + 16 = 25 ✓</div>
+          </div>
+
+          <div class="phet-steps" id="pythSteps"></div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="detail-columns" style="margin-top:22px;">
+      <section class="theory-panel">
+        <span class="theorem-tag">فرمول اصلی</span>
+        <div class="large-formula">a² + b² = c²</div>
+        <p>در هر مثلث قائم‌الزاویه، مجموع مساحت دو مربع رسم‌شده روی ضلع‌های قائم برابر مساحت مربع رسم‌شده روی وتر است.</p>
+        <div class="warning-note">این قضیه فقط در مثلث‌های قائم‌الزاویه (دارای زاویه ۹۰ درجه) برقرار است.</div>
+      </section>
+      <section class="calculator-panel">
+        <div class="panel-title"><span class="step-badge">LAB</span><div><h2>آزمایش پیشنهادی</h2><p>تغییر ضلع‌ها</p></div></div>
+        <ol class="solution-steps">
+          <li>مقادیر <b>۳ و ۴</b> را ببین و تعداد خانه‌های شطرنجی داخل هر مربع را بشمار.</li>
+          <li>به <b>۵ و ۱۲</b> برو و ببین وتر دقیقاً عدد صحیح <b>۱۳</b> می‌شود.</li>
+          <li>تیک <b>تقسیم واحدها</b> را خاموش و روشن کن تا تفاوت هندسی و جبری را مقایسه کنی.</li>
+        </ol>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span>هارون | آکادمی ریاضی هشتم</span>
+      <a href="theorems.html">همه قضیه‌ها</a>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/theorems.js"></script>
+</body>
+</html>
